@@ -1,3 +1,7 @@
+# Note before reading this document
+
+This document contains the working notes for the genome assembly and annotation of Pocillopora tuahiniensis. It includes troubleshooting, rerunning certain things, loading tricky packages etc. It may not be in order and is in no way organized. For the complete genome assembly/annotation pipeline, please see the [README](https://github.com/hputnam/Ptuahiniensis_genome/blob/main/README.md) in this repo. 
+
 ## Sample Info
 POC-222
 Sample ID 555	Coral tissue and skeleton in DNA/RNA Shield
@@ -2207,7 +2211,7 @@ echo "Adapter removal complete:" $(date)
 
 Submitted batch job 63132086
 
-check how many reads so far. `nano read_check.sh`
+check how many reads so far. `nano check.sh`
 
 ```
 awk '/^>/ { if (seq) {print header"\t"length(seq)}; header=substr($0,2); seq="" ; next } 
@@ -2225,6 +2229,55 @@ okay this keeps stalling out. going back to just removing the contam reads and t
 - sym = 63185530
 - mito = 63185557
 
+Try again with BAM file. `nano remove_hifi_adapters.sh`
+
+```
+#!/usr/bin/env bash
+#SBATCH --export=ALL
+#SBATCH --ntasks=1 --cpus-per-task=24
+#SBATCH --partition=uri-cpu,cpu,cpu-preempt
+#SBATCH --no-requeue
+#SBATCH --mem=100GB
+#SBATCH -t 24:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH -o slurm-%j.out
+#SBATCH -e slurm-%j.error
+#SBATCH -D /scratch4/workspace/jillashey_uri_edu-Ptua_genome
+
+# Load environment
+module load conda/latest
+conda activate /work/pi_hputnam_uri_edu/conda/envs/hifiadapterfilt
+
+# Export tool and DB paths into PATH
+export PATH="/work/pi_hputnam_uri_edu/conda/tools/HiFiAdapterFilt:$PATH"
+export PATH="/work/pi_hputnam_uri_edu/conda/tools/HiFiAdapterFilt/DB:$PATH"
+
+# Setup working and output directories
+WORK_DIR="/scratch4/workspace/jillashey_uri_edu-Ptua_genome"
+OUT_DIR="${WORK_DIR}/adapter_filtered"
+mkdir -p ${OUT_DIR}
+
+cd ${WORK_DIR}
+
+# Symlink both BAM and its index (.pbi) into the working directory
+BAM_PATH="/work/pi_hputnam_uri_edu/Ptua_genome/raw/m84100_251021_203206_s3.hifi_reads.bam"
+ln -sf ${BAM_PATH} .
+ln -sf ${BAM_PATH}.pbi .
+
+PREFIX="m84100_251021_203206_s3.hifi_reads"
+
+echo "Starting BAM-based adapter screening:" $(date)
+
+# Run hifiadapterfilt directly on BAM prefix
+bash /work/pi_hputnam_uri_edu/conda/tools/HiFiAdapterFilt/hifiadapterfilt.sh \
+  -p ${PREFIX} \
+  -t 24 \
+  -o ${OUT_DIR}
+
+echo "Adapter screening complete:" $(date)
+```
+
+Submitted batch job 63886880
 
 ## Assembly of nuclear genome 
 
@@ -2430,6 +2483,200 @@ echo "FCS-GX Cleaning Complete:" $(date)
 
 Submitted batch job 63268839. Success! 
 
+Remove further adapter contaminants (as identified by NCBI during genome upload attempts). 
+
+```
+import sys
+
+# Inputs & Outputs
+fasta_in = "Ptua_input.fsa"
+report_initial = "RemainingContamination.txt"
+report_secondary = "RemainingContamination (1).txt"
+fasta_out = "Ptua_primary_cleaned_contam.fasta"
+
+def load_fasta(filename):
+    print("Loading genome FASTA into memory...")
+    sequences = {}
+    current_header = None
+    current_seq = []
+    with open(filename, "r") as f:
+        for line in f:
+            line_str = line.strip()
+            if line_str.startswith(">"):
+                if current_header:
+                    sequences[current_header] = "".join(current_seq)
+                current_header = line_str[1:].split()[0]
+                current_seq = []
+            else:
+                current_seq.append(line_str)
+        if current_header:
+            sequences[current_header] = "".join(current_seq)
+    return sequences
+
+def parse_report(report_path, cuts_dict):
+    try:
+        with open(report_path, "r") as report:
+            for line in report:
+                line_str = line.strip()
+                if not line_str or line_str.startswith("#") or line_str.startswith("Sequence name") or line_str.startswith("Trim:") or line_str.startswith("SUBID"):
+                    continue
+                parts = line_str.split("\t")
+                if len(parts) < 3:
+                    parts = line_str.split()
+                    if len(parts) < 3:
+                        continue
+                
+                scaffold_id = parts[0].strip()
+                span = parts[2].strip()
+                if ".." in span:
+                    start_str, end_str = span.split("..")
+                    start, end = int(start_str), int(end_str)
+                    if scaffold_id not in cuts_dict:
+                        cuts_dict[scaffold_id] = []
+                    # Convert to 0-based indexing
+                    cuts_dict[scaffold_id].append((start - 1, end))
+    except FileNotFoundError:
+        pass
+
+# 1. Parse both report files into a unified cut dictionary
+cuts = {}
+parse_report(report_initial, cuts)
+parse_report(report_secondary, cuts)
+
+print(f"Loaded contamination spans across {len(cuts)} unique scaffolds.")
+
+# 2. Load primary assembly
+records = load_fasta(fasta_in)
+cleaned_records = {}
+
+# 3. Physically split scaffolds, trim terminal Ns, and filter <200bp
+print("Physically splitting scaffolds at adapter spans...")
+for header, seq in records.items():
+    if header not in cuts:
+        cleaned_records[header] = seq
+    else:
+        # Merge/sort cut intervals to handle overlapping spans
+        intervals = sorted(cuts[header], key=lambda x: x[0])
+        last_idx = 0
+        part_num = 1
+        
+        for start, end in intervals:
+            # Subsequence before the adapter cut
+            sub_seq = seq[last_idx:start].strip("N").strip("n")
+            if len(sub_seq) >= 200:
+                cleaned_records[f"{header}_{part_num}"] = sub_seq
+                part_num += 1
+            last_idx = end
+            
+        # Subsequence after the last adapter cut
+        tail_seq = seq[last_idx:].strip("N").strip("n")
+        if len(tail_seq) >= 200:
+            cleaned_records[f"{header}_{part_num}"] = tail_seq
+
+# 4. Write final output
+print(f"Writing clean NCBI-ready assembly to {fasta_out}...")
+with open(fasta_out, "w") as out:
+    for header, seq in cleaned_records.items():
+        out.write(f">{header}\n")
+        for i in range(0, len(seq), 80):
+            out.write(seq[i:i+80] + "\n")
+
+print("Processing complete! Genome is ready for NCBI submission.")
+```
+
+job 63922844. 
+
+Blast to mito genome to remove those reads. `nano blast_mito.sh`
+
+```
+#!/usr/bin/env bash
+#SBATCH --export=NONE
+#SBATCH --nodes=1 --ntasks-per-node=2
+#SBATCH --partition=uri-cpu
+#SBATCH --no-requeue
+#SBATCH --mem=100GB
+#SBATCH -t 24:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL #email you when job starts, stops and/or fails
+#SBATCH -o slurm-%j.out
+#SBATCH -e slurm-%j.error
+#SBATCH -D /scratch4/workspace/jillashey_uri_edu-Ptua_genome
+
+cd /scratch4/workspace/jillashey_uri_edu-Ptua_genome
+
+module load uri/main
+module load BLAST+/2.15.0-gompi-2023a 
+
+echo "Make BLAST db of mitogenome seqs" $(date)
+
+makeblastdb -in /work/pi_hputnam_uri_edu/Ptua_genome/final_mitogenome.fasta -dbtype nucl -out contam_screen/mito_db
+
+echo "BLAST hifi reads against euk contam seqs" $(date)
+
+blastn \
+  -query Ptua_primary_cleaned_contam.fasta \
+  -db contam_screen/mito_db \
+  -out mito_contaminant_hits.txt \
+  -outfmt "6 qseqid sseqid evalue bitscore" \
+  -evalue 1e-4
+  
+echo "BLAST to euk mitogenome seqs complete" $(date)
+```
+
+Submitted batch job 63992718
+
+Filter to keep hits with bit scores >1000
+
+```
+awk '$NF > 1000' mito_contaminant_hits.txt > mito_contaminant_hits_bit1000.txt
+wc -l mito_contaminant_hits_bit1000.txt
+57 mito_contaminant_hits_bit1000.txt
+rm mito_contaminant_hits.txt
+```
+
+Make a list of reads to remove
+
+```
+awk '{print $1}' mito_contaminant_hits_bit1000.txt | sort -u > reads_to_remove.txt
+wc -l reads_to_remove.txt
+24 reads_to_remove.txt
+```
+
+Remove mito reads from scaffolds. `nano filter_mito.sh`
+
+```
+#!/usr/bin/env bash
+#SBATCH --export=NONE
+#SBATCH --nodes=1 --ntasks-per-node=2
+#SBATCH --partition=uri-cpu
+#SBATCH --no-requeue
+#SBATCH --mem=100GB
+#SBATCH -t 100:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL #email you when job starts, stops and/or fails
+#SBATCH -o slurm-%j.out
+#SBATCH -e slurm-%j.error
+#SBATCH -D /scratch4/workspace/jillashey_uri_edu-Ptua_genome
+
+module load uri/main
+module load seqtk/1.4-GCC-12.3.0
+
+cd /scratch4/workspace/jillashey_uri_edu-Ptua_genome
+
+echo "Make list of all reads and remove contam reads" $(date)
+grep "^>" Ptua_primary_cleaned_contam.fasta | sed 's/^>//' > Ptua_fasta_reads.txt
+grep -v -F -f reads_to_remove.txt Ptua_fasta_reads.txt > filtered_reads.txt
+
+echo "Filtering hifi reads that passed contamination filtering" $(date)
+
+seqtk subseq Ptua_primary_cleaned_contam.fasta filtered_reads.txt > Ptua_primary_cleaned_contam_filt.fasta
+
+grep -c ">" Ptua_primary_cleaned_contam.fasta
+grep -c ">" Ptua_primary_cleaned_contam_filt.fasta
+
+echo "Filtering complete!" $(date)
+```
+
+Submitted batch job 63992761
+
 ## ntlinks to further scaffold assembly 
 
 `nano ntlinks.sh`
@@ -2554,12 +2801,12 @@ echo "Cleaning complete" $(date)
 conda deactivate
 ```
 
-Submitted batch job 63364442
+Submitted batch job 63364442, 63992946
 
 ## Rename genome 
 
 
-Rename the soft-masked genome file and the chromosome names. `nano rename_genome.sh`
+Rename the genome file and the chromosome names. `nano rename_genome.sh`
 
 ```
 #!/usr/bin/env bash
@@ -2597,7 +2844,7 @@ BEGIN { count = 1 }
 ' "$OLD_GENOME" > "$NEW_GENOME"
 ```
 
-Submitted batch job 63366857
+Submitted batch job 63993354
 
 ## Quast and busco 
 
@@ -2635,7 +2882,7 @@ Pver_genome_assembly_v1.0.fasta \
 echo "Quast complete" $(date)
 ```
 
-Submitted batch job 63367331
+Submitted batch job 63367331, 63925214, 63993369
 
 `nano busco.sh`
 
@@ -2679,27 +2926,7 @@ busco -f -c 15 \
 echo "Busco complete" $(date)
 ```
 
-Submitted batch job 63367447. results: 
-
-```
-	***** Results: *****
-
-	C:96.4%[S:91.3%,D:5.1%],F:0.8%,M:2.7%,n:954,E:4.3%	   
-	920	Complete BUSCOs (C)	(of which 40 contain internal stop codons)		   
-	871	Complete and single-copy BUSCOs (S)	   
-	49	Complete and duplicated BUSCOs (D)	   
-	8	Fragmented BUSCOs (F)			   
-	26	Missing BUSCOs (M)			   
-	954	Total BUSCO groups searched		   
-
-Assembly Statistics:
-	1137	Number of scaffolds
-	1137	Number of contigs
-	356090324	Total length
-	0.000%	Percent gaps
-	738 KB	Scaffold N50
-	738 KB	Contigs N50
-```
+Submitted batch job 63367447, 63925219, 63993394
 
 
 ## repeat modeler
@@ -2738,7 +2965,7 @@ echo "Repeatmodeler complete" $(date)
 conda deactivate
 ```
 
-Submitted batch job 63369032
+Submitted batch job 63369032, 63925199, 63993404
 
 ## repeat masker 
 
@@ -2778,7 +3005,7 @@ RepeatMasker \
 echo "Repeatmasker complete" $(date)
 ```
 
-Submitted batch job 63459474
+Submitted batch job 63459474, 63964933, 64031359
 
 ## hisat2 
 
@@ -2851,7 +3078,7 @@ done
 echo "All alignments complete at:" $(date)
 ```
 
-Submitted batch job 63477655
+Submitted batch job 63477655, 63966022, 64031870
 
 
 ## Merge bams 
@@ -2889,6 +3116,9 @@ samtools merge Ptua_RNAseqAll.bam *sorted.bam
 
 echo "Merge complete" $(date)
 ```
+
+Submitted batch job 63969776, 64036567
+
 
 ## braker3
 
@@ -2978,7 +3208,32 @@ apptainer exec -B /work,/scratch4,${MY_AUG_CONFIG}:/opt/Augustus/config ${SIF_IM
 echo "BRAKER3 pipeline completed at:" $(date)
 ```
 
-Submitted batch job 63517712
+Submitted batch job 63517712, 63991158, 64050843
+
+Count number of features identified 
+
+```
+awk '/^[^#]/ {print $3}' braker.gtf | sort | uniq -c
+ 244078 CDS
+ 244078 exon
+  27081 gene
+ 211558 intron
+   3234 mRNA
+  32443 start_codon
+  32447 stop_codon
+  32520 transcript
+
+awk '/^[^#]/ {print $2}' braker.gtf | sort | uniq -c
+ 674273 AUGUSTUS
+  60086 GeneMark.hmm3
+  93080 gmst
+
+grep -c ">" braker.aa
+32520
+
+grep -c ">" braker.codingseq
+32520
+```
 
 
 ## trnascan 
@@ -3026,7 +3281,7 @@ conda deactivate
 echo "tRNAscan analysis complete" $(date)
 ```
 
-Submitted batch job 63477672
+Submitted batch job 63477672, 63969918, 64031873
 
 ```
 grep -c ">" Ptua-tRNA.fasta
@@ -3042,6 +3297,13 @@ grep "^>" Ptua-tRNA.fasta | grep -i "pseudogene" | wc -l
 
 # Extract ONLY functional tRNAs into a clean FASTA file for annotation
 awk '{if(NR==1) {print $0} else {if($0 ~ /^>/) {if(flag==1) {print seq; seq=""}; if($0 ~ /pseudogene/i) {flag=0} else {flag=1; print $0}} else {if(flag==1) {seq = seq $0}}}} END {if(flag==1) print seq}' Ptua-tRNA.fasta > Ptua-tRNA-functional.fasta
+```
+
+Calculate average tRNA length 
+
+```
+awk '/^>/ {if (seqlen) {sum+=seqlen; count++}; seqlen=0; next} {seqlen+=length($0)} END {if (seqlen) {sum+=seqlen; count++}; print "Average tRNA Length: " sum/count " bp"}' Ptua-tRNA-functional.fasta
+Average tRNA Length: 73.7507 bp
 ```
 
 ## barrnap 
@@ -3082,16 +3344,23 @@ echo "barrnap complete" $(date)
 conda deactivate
 ```
 
-Submitted batch job 63477732.
+Submitted batch job 63477732, 63969919, 64031872
 
 ```
 grep -c ">" Ptua_rRNA.fa 
-130
+127
+```
+
+Calculate average rRNA length 
+
+```
+awk '/^>/ {if (seqlen) {sum+=seqlen; count++}; seqlen=0; next} {seqlen+=length($0)} END {if (seqlen) {sum+=seqlen; count++}; print "Average rRNA Length: " sum/count " bp"}' Ptua_rRNA.fa
+Average rRNA Length: 710.803 bp
 ```
 
 ## UTR annotation
 
-https://github.com/Gaius-Augustus/BRAKER/blob/utr_from_stringtie/scripts/stringtie2utr.py 
+UTR annotation should be able to be done in braker but there are some bugs. The braker github recommended using this [script](https://github.com/Gaius-Augustus/BRAKER/blob/utr_from_stringtie/scripts/stringtie2utr.py) to annotate the UTRs after the braker run. 
 
 `nano UTR_annotation.sh`
 
@@ -3110,32 +3379,422 @@ https://github.com/Gaius-Augustus/BRAKER/blob/utr_from_stringtie/scripts/stringt
 #SBATCH -e slurm-%j.error
 #SBATCH -D /scratch4/workspace/jillashey_uri_edu-Ptua_genome
 
-echo "Starting tRNAscan-SE Analysis at:" $(date)
-
 module load python/3.9.19
 
 # python script from https://github.com/Gaius-Augustus/BRAKER/blob/utr_from_stringtie/scripts/stringtie2utr.py 
 
+# Activate existing virtual environment
+source /scratch4/workspace/jillashey_uri_edu-Ptua_genome/utr_env/bin/activate
+
 echo "UTR annotation starting" $(date)
 
-##REVISE WITH MY DATA INPUT
-python stringtie2utr.py -g braker.gtf -s GeneMark-ETP/rnaseq/stringtie/transcripts_merged.gff -o braker_with_utrs.gtf
+python stringtie2utr.py -g braker3_output/braker.gtf -s braker3_output/GeneMark-ETP/rnaseq/stringtie/transcripts_merged.gff -o braker3_output/braker_with_utrs.gtf
 
 echo "UTR annotation complete" $(date)
 ```
 
-## egg nog
+Submitted batch job 63564643, 64094716
 
 ```
+awk '/^[^#]/ {print $3}' braker_with_utrs.gtf | sort | uniq -c
+ 244078 CDS
+ 244088 exon
+  23066 five_prime_UTR
+  27081 gene
+ 211558 intron
+   3234 mRNA
+  32443 start_codon
+  32447 stop_codon
+  19697 three_prime_UTR
+  32520 transcript
+
+awk '/^[^#]/ {print $2}' braker_with_utrs.gtf | sort | uniq -c
+ 674273 AUGUSTUS
+  60086 GeneMark.hmm3
+  93080 gmst
+     10 StringTie
+  42763 stringtie2utr
+```
+
+Calculate average protein length 
+
+```
+awk '/^>/ {if (seqlen) {sum+=seqlen; count++}; seqlen=0; next} {seqlen+=length($0)} END {if (seqlen) {sum+=seqlen; count++}; print "Average Protein Length: " sum/count " AA"}' braker.aa
+Average Protein Length: 501.85 AA
+```
+
+Calculate avg gene length 
+
+```
+awk -F'\t' '$3 == "gene" {sum += ($5 - $4 + 1); count++} END {printf "Average Gene Length: %.0f bp\n", sum/count}' braker.gtf
+Average Gene Length: 5402 bp
+```
+
+Calculate average coding-seq length 
+
+```
+awk '/^>/ {if (seqlen) {sum+=seqlen; count++}; seqlen=0; next} {seqlen+=length($0)} END {if (seqlen) {sum+=seqlen; count++}; print "Average CDS Length: " sum/count " bp"}' braker.codingseq
+Average CDS Length: 1505.55 bp
+```
+
+Calculate average exon, intron, 3UTR, and 5UTR length 
+
+```
+# Exon
+awk '$3 == "exon" {sum += ($5 - $4 + 1); count++} END {if (count > 0) print "Mean Exon Length: " sum/count " bp"}' braker.gtf
+Mean Exon Length: 200.593 bp
+
+# Intron 
+awk '$3 == "intron" {sum += ($5 - $4 + 1); count++} END {if (count > 0) print "Mean Intron Length: " sum/count " bp"}' braker.gtf
+Mean Intron Length: 664.634 bp
+
+# 3UTR 
+awk '$3 == "three_prime_UTR" {sum += ($5 - $4 + 1); count++} END {if (count > 0) print "Mean 3UTR Length: " sum/count " bp"}' braker_with_utrs.gtf
+Mean 3UTR Length: 547.902 bp
+
+# 5UTR 
+awk '$3 == "five_prime_UTR" {sum += ($5 - $4 + 1); count++} END {if (count > 0) print "Mean 5UTR Length: " sum/count " bp"}' braker_with_utrs.gtf
+Mean 5UTR Length: 246.721 bp
+```
+
+Calculate average number of exons/introns per sequence 
+
+```
+awk -F'\t' '$3 == "exon" {
+    # Extract transcript_id from column 9
+    match($9, /transcript_id "([^"]+)"/, a)
+    if (a[1] != "") {
+        exons[a[1]]++
+    }
+}
+END {
+    total_transcripts = length(exons)
+    total_exons = 0
+    
+    for (t in exons) {
+        total_exons += exons[t]
+    }
+    
+    avg_exons = total_exons / total_transcripts
+    avg_introns = (total_exons - total_transcripts) / total_transcripts
+    
+    printf "Total Transcripts: %d\n", total_transcripts
+    printf "Average Exons per Transcript: %.2f\n", avg_exons
+    printf "Average Introns per Transcript: %.2f\n", avg_introns
+}' braker.gtf
+
+Total Transcripts: 32520
+Average Exons per Transcript: 7.51
+Average Introns per Transcript: 6.51
+```
+
+## gtf to gff3 
+
+`nano gtf_to_gff3.sh`
+
+```
+#!/usr/bin/env bash
+#SBATCH --export=NONE
+#SBATCH --nodes=1 
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=24         
+#SBATCH --partition=uri-cpu
+#SBATCH --no-requeue
+#SBATCH --mem=100GB                
+#SBATCH -t 48:00:00                
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH -o slurm-%j.out
+#SBATCH -e slurm-%j.error
+#SBATCH -D /scratch4/workspace/jillashey_uri_edu-Ptua_genome
+
+cd /scratch4/workspace/jillashey_uri_edu-Ptua_genome/braker3_output
+
+# Load modules 
+module load gffread/0.12.7
+
+echo "Starting gtf to gff3 conversion" $(date)
+
+gffread braker_with_utrs.gtf -g /scratch4/workspace/jillashey_uri_edu-Ptua_genome/ptua_softmasked/Pocillopora_tuahiniensis_genome_v1.0.fasta.masked -o braker_with_utrs.gff3
+
+gffread braker.gtf -g /scratch4/workspace/jillashey_uri_edu-Ptua_genome/ptua_softmasked/Pocillopora_tuahiniensis_genome_v1.0.fasta.masked -o braker.gff3
+
+echo "gtf to gff3 conversion complete" $(date)
+```
+
+Submitted batch job 63577551, 63853947 (for gtf w/o utr), 64094909
+
+
+## eggnog
+
+`nano eggnog.sh`
+
+```
+#!/usr/bin/env bash
+#SBATCH --export=NONE
+#SBATCH --nodes=1 
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=24         
+#SBATCH --partition=uri-cpu
+#SBATCH --no-requeue
+#SBATCH --mem=64GB                
+#SBATCH -t 12:00:00                
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH -o slurm-%j.out
+#SBATCH -e slurm-%j.error
+#SBATCH -D /scratch4/workspace/jillashey_uri_edu-Ptua_genome
+
+echo "Starting eggnog-mapper at:" $(date)
+
 module load uri/main all/eggnog-mapper/2.1.9-foss-2022a
+
+# Create output directory
+mkdir -p functional_annotation/eggnog
+
+emapper.py \
+  -i braker3_output/braker.aa \
+  -m diamond \
+  --itype proteins \
+  --data_dir /datasets/bio/eggnog5-data/eggnog_proteins.dmnd \
+  -o ptua_eggnog \
+  --output_dir functional_annotation/eggnog \
+  --cpu 24
+
+echo "eggnog-mapper complete at:" $(date)
+```
+
+Submitted batch job 63564821, 64094837
+
+Count number of proteins annotated
+
+```
+grep -v "^#" ptua_eggnog.emapper.annotations | awk -F'\t' '$9 != "-" || $10 != "-" || $21 != "-" {count++
+} END {print "Annotated proteins:", count}'
+xxxxx
 ```
 
 ## IPS
 
+`nano interproscan.sh`
+
 ```
+#!/usr/bin/env bash
+#SBATCH --export=NONE
+#SBATCH --nodes=1 
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=24         
+#SBATCH --partition=uri-cpu
+#SBATCH --no-requeue
+#SBATCH --mem=100GB                
+#SBATCH -t 48:00:00                
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH -o slurm-%j.out
+#SBATCH -e slurm-%j.error
+#SBATCH -D /scratch4/workspace/jillashey_uri_edu-Ptua_genome
+
+echo "Starting InterProScan at:" $(date)
+
 module load uri/main all/InterProScan/5.73-104.0-foss-2024a
+
+# Create output directory
+mkdir -p functional_annotation/interproscan
+
+# Clean protein seqs 
+sed '/^[^>]/s/\*//g' braker3_output/braker.aa > braker3_output/braker_clean.aa
+
+interproscan.sh \
+  -i braker3_output/braker_clean.aa \
+  -f TSV,GFF3,XML \
+  -b functional_annotation/interproscan/ptua_interpro \
+  -goterms \
+  -pathways \
+  -pa \
+  -cpu 24 \
+  --disable-precalc
+
+echo "InterProScan complete at:" $(date)
 ```
 
-## merge annotations 
+Submitted batch job 63565303, 64094838
 
-https://funannotate.readthedocs.io/en/latest/annotate.html
+look at results 
+
+```
+cut -f1,4 ptua_interpro.tsv | sort -u | cut -f2 | sort | uniq -c | sort -nr
+23580 PANTHER
+  22843 Pfam
+  20663 Gene3D
+  19603 SUPERFAMILY
+  14226 MobiDBLite
+  13781 ProSiteProfiles
+  11539 SMART
+  11152 CDD
+   8657 FunFam
+   6445 ProSitePatterns
+   6395 Coils
+   5960 PRINTS
+   1636 NCBIfam
+   1293 PIRSF
+    429 Hamap
+    107 SFLD
+```
+
+## merge annotations
+
+`nano funannotate_annotate.sh`
+
+```
+#!/usr/bin/env bash
+#SBATCH --export=ALL
+#SBATCH --ntasks=1 --cpus-per-task=24
+#SBATCH --partition=uri-cpu,cpu,cpu-preempt
+#SBATCH --no-requeue
+#SBATCH --mem=200GB
+#SBATCH -t 48:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH -o slurm-%j.out
+#SBATCH -e slurm-%j.error
+#SBATCH -D /scratch4/workspace/jillashey_uri_edu-Ptua_genome
+
+module load conda/latest
+conda activate /work/pi_hputnam_uri_edu/conda/envs/funannotate
+
+echo "Merging functional annotations" $(date)
+funannotate annotate \
+  --gff braker3_output/braker.gff3 \
+  --fasta ptua_softmasked/Pocillopora_tuahiniensis_genome_v1.0.fasta.masked \
+  -s "Pocillopora tuahiniensis" \
+  --busco_db metazoa \
+  -d /scratch4/workspace/jillashey_uri_edu-Ptua_genome/funannotate_db \
+  --eggnog functional_annotation/eggnog/ptua_eggnog.emapper.annotations \
+  --iprscan functional_annotation/interproscan/ptua_interpro.xml \
+  -o functional_annotation/funannotate_out \
+  --cpus 24
+
+echo "Merge complete" $(date)
+``` 
+
+Submitted batch job 64146761. Getting errors because the GFF isn't formatted quite right. Run these python scripts to fix: 
+
+```
+python3 -c '
+import re
+
+with open("braker3_output/braker.gff3", "r") as infile, open("braker3_output/braker_cleaned.gff3", "w") as outfile:
+    genes_seen = set()
+    for line in infile:
+        if line.startswith("#"):
+            outfile.write(line)
+            continue
+        parts = line.strip().split("\t")
+        if len(parts) < 9:
+            outfile.write(line)
+            continue
+
+        seq, src, ftype, start, end, score, strand, phase, attr = parts
+
+        if ftype in ["transcript", "mRNA"]:
+            # Extract gene ID
+            gene_id = None
+            match = re.search(r"geneID=([^;]+)", attr)
+            if match:
+                gene_id = match.group(1)
+
+            # Write parent "gene" line if not seen yet
+            if gene_id and gene_id not in genes_seen:
+                gene_attr = f"ID={gene_id};Name={gene_id}"
+                outfile.write(f"{seq}\t{src}\tgene\t{start}\t{end}\t.\t{strand}\t.\t{gene_attr}\n")
+                genes_seen.add(gene_id)
+
+            # Extract transcript ID and link to parent gene
+            t_id = None
+            match_t = re.search(r"ID=([^;]+)", attr)
+            if match_t:
+                t_id = match_t.group(1)
+            
+            if t_id and gene_id:
+                attr = f"ID={t_id};Parent={gene_id}"
+
+            parts[2] = "mRNA"
+            parts[8] = attr
+
+        outfile.write("\t".join(parts) + "\n")
+'
+
+python3 -c '
+with open("braker3_output/braker_cleaned.gff3", "r") as infile, open("braker3_output/braker_strict.gff3", "w") as outfile:
+    exon_cnt = {}
+    cds_cnt = {}
+    for line in infile:
+        if line.startswith("#"):
+            outfile.write(line)
+            continue
+        parts = line.strip().split("\t")
+        if len(parts) < 9:
+            outfile.write(line)
+            continue
+
+        ftype = parts[2]
+        attr = parts[8]
+
+        if ftype == "exon":
+            parent = attr.replace("Parent=", "").split(";")[0]
+            exon_cnt[parent] = exon_cnt.get(parent, 0) + 1
+            parts[8] = f"ID={parent}.exon{exon_cnt[parent]};Parent={parent}"
+        elif ftype == "CDS":
+            parent = attr.replace("Parent=", "").split(";")[0]
+            cds_cnt[parent] = cds_cnt.get(parent, 0) + 1
+            parts[8] = f"ID={parent}.cds{cds_cnt[parent]};Parent={parent}"
+
+        outfile.write("\t".join(parts) + "\n")
+'
+```
+
+Now run funannotate with updated gff. Also add: 
+
+```
+# to remove intermediate files 
+rm -rf functional_annotation/funannotate_out
+
+# to the funannotate argument
+  --header_length 60 \
+```
+
+Submitted batch job 64149397--still failing at busco step...
+
+```
+[Sep 09 03:30 PM]: Annotating proteins with BUSCO metazoa models
+Traceback (most recent call last):
+  File "/work/pi_hputnam_uri_edu/conda/envs/funannotate/bin/funannotate", line 10, in <module>
+    sys.exit(main())
+  File "/work/pi_hputnam_uri_edu/conda/envs/funannotate/lib/python3.8/site-packages/funannotate/funannotate.py", line 717, in main
+    mod.main(arguments)
+  File "/work/pi_hputnam_uri_edu/conda/envs/funannotate/lib/python3.8/site-packages/funannotate/annotate.py", line 1278, in main
+    lib.runBUSCO(
+  File "/work/pi_hputnam_uri_edu/conda/envs/funannotate/lib/python3.8/site-packages/funannotate/library.py", line 6897, in runBUSCO
+    with open(
+FileNotFoundError: [Errno 2] No such file or directory: 'functional_annotation/funannotate_out/annotate_misc/run_busco/full_table_busco.tsv'
+```
+
+Use the full path names for the dbs. Submitted batch job 64162771, 64163842.
+
+How many genes got annotated? 
+
+```
+awk -F'\t' 'NR > 1 { split($1, a, "."); genes[a[1]]++ } END { print "Unique annotated genes:", length(genes) }' Pocillopora_tuahiniensis.
+functional_annotations.txt
+Unique annotated genes: 20912
+
+awk -F'\t' 'NR > 1 {
+    transcripts++
+    split($1, a, ".")
+    genes[a[1]]++
+}
+END {
+    print "Total Annotated Transcripts:", transcripts
+    print "Unique Annotated Genes:     ", length(genes)
+}' Pocillopora_tuahiniensis.functional_annotations.txt
+Total Annotated Transcripts: 25422
+Unique Annotated Genes:      20912
+```
+
+

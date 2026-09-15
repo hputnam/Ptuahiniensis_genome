@@ -1,6 +1,6 @@
 
-tRNAscan-SE v.2.0.12 (Nov 2022) scan results (on host uri-cpu065)
-Started: Sat Aug 22 20:41:20 UTC 2026
+tRNAscan-SE v.2.0.12 (Nov 2022) scan results (on host uri-cpu037)
+Started: Fri Sep  4 00:14:35 UTC 2026
 
 ------------------------------------------------------------
 Sequence file(s) to search:        24, /scratch4/workspace/jillashey_uri_edu-Ptua_genome/ptua_softmasked/Pocillopora_tuahiniensis_genome_v1.0.fasta.masked
@@ -24,31 +24,31 @@ Search statistics saved in:        /scratch4/workspace/jillashey_uri_edu-Ptua_ge
 
 First-pass Stats:
 ---------------
-Sequences read:         1137
+Sequences read:         1115
 Seqs w/at least 1 hit:  742
-Bases read:             356090324 (x2 for both strands)
-Bases in tRNAs:         363500
+Bases read:             355808793 (x2 for both strands)
+Bases in tRNAs:         363501
 tRNAs predicted:        4900
 Av. tRNA length:        74
-Script CPU time:        27.54 s
-Scan CPU time:          584.58 s
-Scan speed:             1218.3 Kbp/sec
+Script CPU time:        28.98 s
+Scan CPU time:          1095.65 s
+Scan speed:             649.5 Kbp/sec
 
-First pass search(es) ended: Sat Aug 22 20:46:12 UTC 2026
+First pass search(es) ended: Fri Sep  4 00:23:20 UTC 2026
 
 Infernal Stats:
 -----------
 Candidate tRNAs read:     4900
 Infernal-confirmed tRNAs:     3897
-Bases scanned by Infernal:  461500
+Bases scanned by Infernal:  461501
 % seq scanned by Infernal:  0.1 %
-Script CPU time:          31.77 s
-Infernal CPU time:            621.69 s
-Scan speed:               742.3 bp/sec
+Script CPU time:          35.77 s
+Infernal CPU time:            1223.19 s
+Scan speed:               377.3 bp/sec
 
-Infernal analysis of tRNAs ended: Sat Aug 22 20:56:54 UTC 2026
+Infernal analysis of tRNAs ended: Fri Sep  4 00:41:26 UTC 2026
 
-Overall scan speed: 562730.6 bp/sec
+Overall scan speed: 298548.7 bp/sec
 
 tRNAs decoding Standard 20 AA:              2074
 Selenocysteine tRNAs (TCA):                 3

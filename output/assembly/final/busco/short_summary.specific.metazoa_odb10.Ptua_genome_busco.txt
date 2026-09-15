@@ -6,21 +6,21 @@
 
 	***** Results: *****
 
-	C:96.4%[S:91.3%,D:5.1%],F:0.8%,M:2.7%,n:954,E:4.3%	   
-	920	Complete BUSCOs (C)	(of which 40 contain internal stop codons)		   
-	871	Complete and single-copy BUSCOs (S)	   
+	C:96.2%[S:91.1%,D:5.1%],F:1.0%,M:2.7%,n:954,E:4.5%	   
+	918	Complete BUSCOs (C)	(of which 41 contain internal stop codons)		   
+	869	Complete and single-copy BUSCOs (S)	   
 	49	Complete and duplicated BUSCOs (D)	   
-	8	Fragmented BUSCOs (F)			   
+	10	Fragmented BUSCOs (F)			   
 	26	Missing BUSCOs (M)			   
 	954	Total BUSCO groups searched		   
 
 Assembly Statistics:
-	1137	Number of scaffolds
-	1137	Number of contigs
-	356090324	Total length
+	1598	Number of scaffolds
+	1598	Number of contigs
+	355801002	Total length
 	0.000%	Percent gaps
-	738 KB	Scaffold N50
-	738 KB	Contigs N50
+	568 KB	Scaffold N50
+	568 KB	Contigs N50
 
 
 Dependencies and versions:

@@ -3,11 +3,11 @@
 Version: 5.0.2
 
 System information:
-  OS: Linux-6.8.0-136-generic-x86_64-with-glibc2.39 (linux_64)
+  OS: Linux-6.8.0-138-generic-x86_64-with-glibc2.39 (linux_64)
   Python version: 3.9.6
   CPUs number: 64
 
-Started: 2026-08-20 18:57:24
+Started: 2026-09-04 17:18:30
 
 Logging to /scratch4/workspace/jillashey_uri_edu-Ptua_genome/quast/quast.log
 NOTICE: Maximum number of threads is set to 16 (use --threads option to set it manually)
@@ -28,7 +28,7 @@ Contigs:
   7  /work/pi_hputnam_uri_edu/HI_Genomes/Pmeandrina/Pocillopora_meandrina_HIv1.assembly.fasta ==> Pocillopora_meandrina_HIv1.assembly
   8  /work/pi_hputnam_uri_edu/HI_Genomes/PacutaV2/Pocillopora_acuta_HIv2.assembly.fasta ==> Pocillopora_acuta_HIv2.assembly
 
-2026-08-20 18:58:07
+2026-09-04 17:19:37
 Running Basic statistics processor...
   Contig files: 
     1  Pocillopora_tuahiniensis_genome_v1.0
@@ -40,7 +40,7 @@ Running Basic statistics processor...
     7  Pocillopora_meandrina_HIv1.assembly
     8  Pocillopora_acuta_HIv2.assembly
   Calculating N50 and L50...
-    1  Pocillopora_tuahiniensis_genome_v1.0, N50 = 738496, L50 = 141, Total length = 356090324, GC % = 38.00, # N's per 100 kbp =  0.00
+    1  Pocillopora_tuahiniensis_genome_v1.0, N50 = 568742, L50 = 192, Total length = 355795526, GC % = 38.00, # N's per 100 kbp =  0.00
     2  Ptua_polished, N50 = 738496, L50 = 141, Total length = 356090324, GC % = 38.00, # N's per 100 kbp =  0.00
     3  Ptua_primary_clean.fasta.k32.w100.z1000.ntLink.gap_fill.5rounds, N50 = 739102, L50 = 141, Total length = 357075554, GC % = 38.01, # N's per 100 kbp =  0.03
     4  Ptua_primary_clean, N50 = 378534, L50 = 282, Total length = 358676018, GC % = 38.01, # N's per 100 kbp =  0.00
@@ -74,14 +74,14 @@ Done.
 
 NOTICE: Genes are not predicted by default. Use --gene-finding or --glimmer option to enable it.
 
-2026-08-20 18:59:23
+2026-09-04 17:21:38
 Creating large visual summaries...
 This may take a while: press Ctrl-C to skip this step..
   1 of 2: Creating Icarus viewers...
   2 of 2: Creating PDF with all tables and plots...
 Done
 
-2026-08-20 18:59:36
+2026-09-04 17:22:01
 RESULTS:
   Text versions of total report are saved to /scratch4/workspace/jillashey_uri_edu-Ptua_genome/quast/report.txt, report.tsv, and report.tex
   Text versions of transposed total report are saved to /scratch4/workspace/jillashey_uri_edu-Ptua_genome/quast/transposed_report.txt, transposed_report.tsv, and transposed_report.tex
@@ -90,8 +90,8 @@ RESULTS:
   Icarus (contig browser) is saved to /scratch4/workspace/jillashey_uri_edu-Ptua_genome/quast/icarus.html
   Log is saved to /scratch4/workspace/jillashey_uri_edu-Ptua_genome/quast/quast.log
 
-Finished: 2026-08-20 18:59:36
-Elapsed time: 0:02:12.283382
+Finished: 2026-09-04 17:22:01
+Elapsed time: 0:03:30.513875
 NOTICEs: 2; WARNINGs: 0; non-fatal ERRORs: 0
 
 Thank you for using QUAST!

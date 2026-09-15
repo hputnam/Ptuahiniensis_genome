@@ -1,0 +1,128 @@
+##gff-version 3
+Pocillopora_tuahiniensis_scaffold1016	barrnap:0.9	rRNA	3670	3784	8.2e-22	+	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1016	barrnap:0.9	rRNA	18575	18689	8.2e-22	+	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1016	barrnap:0.9	rRNA	27572	27686	8.2e-22	+	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1016	barrnap:0.9	rRNA	31178	31292	8.2e-22	+	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1016	barrnap:0.9	rRNA	35675	35789	8.2e-22	+	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1016	barrnap:0.9	rRNA	40172	40286	8.2e-22	+	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1016	barrnap:0.9	rRNA	44418	44532	8.2e-22	+	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1016	barrnap:0.9	rRNA	51971	52085	8.2e-22	+	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1016	barrnap:0.9	rRNA	54167	54281	8.2e-22	+	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1016	barrnap:0.9	rRNA	56363	56477	8.2e-22	+	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1029	barrnap:0.9	rRNA	3796	3910	8.2e-22	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1029	barrnap:0.9	rRNA	8238	8352	8.2e-22	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1029	barrnap:0.9	rRNA	18558	18672	8.2e-22	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1029	barrnap:0.9	rRNA	20754	20868	8.2e-22	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1032	barrnap:0.9	rRNA	631	745	4.2e-21	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1032	barrnap:0.9	rRNA	1793	1907	4.2e-21	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1032	barrnap:0.9	rRNA	2947	3061	4.2e-21	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1032	barrnap:0.9	rRNA	4102	4216	4.2e-21	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1032	barrnap:0.9	rRNA	5646	5760	4.2e-21	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1032	barrnap:0.9	rRNA	6795	6909	4.2e-21	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1032	barrnap:0.9	rRNA	7939	8053	4.2e-21	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1032	barrnap:0.9	rRNA	9911	10025	4.2e-21	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1032	barrnap:0.9	rRNA	10758	10836	9.3e-12	-	.	Name=5S_rRNA;product=5S ribosomal RNA (partial);note=aligned only 66 percent of the 5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1032	barrnap:0.9	rRNA	11768	11882	4.2e-21	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1032	barrnap:0.9	rRNA	12927	13041	4.2e-21	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1032	barrnap:0.9	rRNA	14083	14197	4.2e-21	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1032	barrnap:0.9	rRNA	15239	15353	4.2e-21	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1032	barrnap:0.9	rRNA	16399	16513	4.2e-21	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1032	barrnap:0.9	rRNA	17561	17675	4.2e-21	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1032	barrnap:0.9	rRNA	18720	18834	4.2e-21	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1032	barrnap:0.9	rRNA	19571	19685	4.2e-21	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1032	barrnap:0.9	rRNA	20724	20838	4.2e-21	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1032	barrnap:0.9	rRNA	21879	21993	4.2e-21	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1032	barrnap:0.9	rRNA	22662	22775	1.4e-19	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1032	barrnap:0.9	rRNA	23753	23867	4.2e-21	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1032	barrnap:0.9	rRNA	24886	25000	4.1e-21	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1032	barrnap:0.9	rRNA	30122	30216	1e-08	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1032	barrnap:0.9	rRNA	31250	31364	4.2e-21	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1032	barrnap:0.9	rRNA	32386	32500	4.2e-21	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1032	barrnap:0.9	rRNA	33529	33643	4.2e-21	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1066	barrnap:0.9	rRNA	6	1637	0	+	.	Name=18S_rRNA;product=18S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1066	barrnap:0.9	rRNA	2046	6225	0	+	.	Name=28S_rRNA;product=28S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1066	barrnap:0.9	rRNA	2052	2203	8.6e-34	+	.	Name=5_8S_rRNA;product=5.8S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1066	barrnap:0.9	rRNA	10088	11892	0	+	.	Name=18S_rRNA;product=18S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1066	barrnap:0.9	rRNA	12307	12458	8.6e-34	+	.	Name=5_8S_rRNA;product=5.8S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1068	barrnap:0.9	rRNA	878	4527	0	+	.	Name=28S_rRNA;product=28S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1094	barrnap:0.9	rRNA	4494	6307	0	+	.	Name=18S_rRNA;product=18S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1094	barrnap:0.9	rRNA	6712	8960	0	+	.	Name=28S_rRNA;product=28S ribosomal RNA (partial);note=aligned only 77 percent of the 28S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1094	barrnap:0.9	rRNA	6719	6870	8.6e-34	+	.	Name=5_8S_rRNA;product=5.8S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1096	barrnap:0.9	rRNA	1	1006	2.4e-231	-	.	Name=18S_rRNA;product=18S ribosomal RNA (partial);note=aligned only 53 percent of the 18S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1096	barrnap:0.9	rRNA	4863	9041	0	-	.	Name=28S_rRNA;product=28S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1096	barrnap:0.9	rRNA	8884	9035	8.6e-34	-	.	Name=5_8S_rRNA;product=5.8S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1096	barrnap:0.9	rRNA	9450	11256	0	-	.	Name=18S_rRNA;product=18S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold110	barrnap:0.9	rRNA	2410543	2411517	1.2e-117	+	.	Name=28S_rRNA;product=28S ribosomal RNA (partial);note=aligned only 33 percent of the 28S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold110	barrnap:0.9	rRNA	2410549	2410700	8.6e-34	+	.	Name=5_8S_rRNA;product=5.8S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1108	barrnap:0.9	rRNA	123	3776	0	-	.	Name=28S_rRNA;product=28S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1108	barrnap:0.9	rRNA	3619	3770	8.6e-34	-	.	Name=5_8S_rRNA;product=5.8S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1108	barrnap:0.9	rRNA	4184	5988	0	-	.	Name=18S_rRNA;product=18S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1109	barrnap:0.9	rRNA	565	1238	7.6e-171	-	.	Name=18S_rRNA;product=18S ribosomal RNA (partial);note=aligned only 36 percent of the 18S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1114	barrnap:0.9	rRNA	228	342	8.2e-22	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1114	barrnap:0.9	rRNA	2424	2538	8.2e-22	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1114	barrnap:0.9	rRNA	4620	4734	8.2e-22	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold1114	barrnap:0.9	rRNA	6814	6928	8.2e-22	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold113	barrnap:0.9	rRNA	317730	317844	8.2e-22	+	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold113	barrnap:0.9	rRNA	1134304	1134418	8.2e-22	+	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold113	barrnap:0.9	rRNA	1138885	1138999	8.2e-22	+	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold113	barrnap:0.9	rRNA	1141086	1141200	8.2e-22	+	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold113	barrnap:0.9	rRNA	1144197	1144311	8.2e-22	+	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold113	barrnap:0.9	rRNA	1146398	1146512	8.2e-22	+	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold113	barrnap:0.9	rRNA	1149469	1149583	8.2e-22	+	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold113	barrnap:0.9	rRNA	1151665	1151779	8.2e-22	+	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold147	barrnap:0.9	rRNA	208983	211035	0	-	.	Name=28S_rRNA;product=28S ribosomal RNA (partial);note=aligned only 70 percent of the 28S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold181	barrnap:0.9	rRNA	211109	212426	0	-	.	Name=28S_rRNA;product=28S ribosomal RNA (partial);note=aligned only 45 percent of the 28S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold181	barrnap:0.9	rRNA	223711	224688	9.2e-268	-	.	Name=28S_rRNA;product=28S ribosomal RNA (partial);note=aligned only 33 percent of the 28S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold181	barrnap:0.9	rRNA	227266	228479	5.3e-290	+	.	Name=18S_rRNA;product=18S ribosomal RNA (partial);note=aligned only 64 percent of the 18S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold181	barrnap:0.9	rRNA	228481	228961	1.6e-108	+	.	Name=18S_rRNA;product=18S ribosomal RNA (partial);note=aligned only 25 percent of the 18S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold181	barrnap:0.9	rRNA	229311	231433	0	+	.	Name=28S_rRNA;product=28S ribosomal RNA (partial);note=aligned only 72 percent of the 28S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold181	barrnap:0.9	rRNA	229317	229458	1.7e-27	+	.	Name=5_8S_rRNA;product=5.8S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold198	barrnap:0.9	rRNA	187565	189854	1e-269	-	.	Name=28S_rRNA;product=28S ribosomal RNA (partial);note=aligned only 78 percent of the 28S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold204	barrnap:0.9	rRNA	701909	702464	1.2e-101	-	.	Name=18S_rRNA;product=18S ribosomal RNA (partial);note=aligned only 29 percent of the 18S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold213	barrnap:0.9	rRNA	902318	903368	1e-227	+	.	Name=18S_rRNA;product=18S ribosomal RNA (partial);note=aligned only 56 percent of the 18S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold214	barrnap:0.9	rRNA	117091	117186	1.5e-12	+	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold214	barrnap:0.9	rRNA	117855	117969	3.4e-19	+	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold214	barrnap:0.9	rRNA	118919	119033	4.2e-21	+	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold214	barrnap:0.9	rRNA	120068	120182	4.2e-21	+	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold214	barrnap:0.9	rRNA	121226	121340	4.2e-21	+	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold214	barrnap:0.9	rRNA	122373	122487	4.2e-21	+	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold214	barrnap:0.9	rRNA	123519	123633	4.2e-21	+	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold214	barrnap:0.9	rRNA	124671	124785	4.2e-21	+	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold214	barrnap:0.9	rRNA	125815	125929	4.2e-21	+	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold214	barrnap:0.9	rRNA	126967	127081	4.2e-21	+	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold214	barrnap:0.9	rRNA	128111	128225	4.2e-21	+	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold214	barrnap:0.9	rRNA	129249	129363	4.2e-21	+	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold214	barrnap:0.9	rRNA	130399	130513	4.2e-21	+	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold214	barrnap:0.9	rRNA	131544	131658	4.2e-21	+	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold254	barrnap:0.9	rRNA	20558	21336	3.9e-201	-	.	Name=18S_rRNA;product=18S ribosomal RNA (partial);note=aligned only 41 percent of the 18S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold393	barrnap:0.9	rRNA	130460	134423	0	-	.	Name=28S_rRNA;product=28S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold393	barrnap:0.9	rRNA	134266	134417	8.6e-34	-	.	Name=5_8S_rRNA;product=5.8S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold393	barrnap:0.9	rRNA	136347	137387	1e-243	+	.	Name=18S_rRNA;product=18S ribosomal RNA (partial);note=aligned only 55 percent of the 18S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold587	barrnap:0.9	rRNA	389243	390058	2.6e-212	-	.	Name=18S_rRNA;product=18S ribosomal RNA (partial);note=aligned only 43 percent of the 18S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold747	barrnap:0.9	rRNA	104384	105457	7.3e-292	+	.	Name=18S_rRNA;product=18S ribosomal RNA (partial);note=aligned only 57 percent of the 18S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold747	barrnap:0.9	rRNA	105865	110044	0	+	.	Name=28S_rRNA;product=28S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold747	barrnap:0.9	rRNA	105871	106022	8.6e-34	+	.	Name=5_8S_rRNA;product=5.8S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold91	barrnap:0.9	rRNA	3027	7149	0	-	.	Name=28S_rRNA;product=28S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold91	barrnap:0.9	rRNA	6992	7143	8.6e-34	-	.	Name=5_8S_rRNA;product=5.8S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold91	barrnap:0.9	rRNA	7558	9364	0	-	.	Name=18S_rRNA;product=18S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold91	barrnap:0.9	rRNA	12910	13783	1.3e-208	-	.	Name=28S_rRNA;product=28S ribosomal RNA (partial);note=aligned only 30 percent of the 28S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold954	barrnap:0.9	rRNA	1	1960	0	+	.	Name=28S_rRNA;product=28S ribosomal RNA (partial);note=aligned only 67 percent of the 28S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold954	barrnap:0.9	rRNA	5825	7631	0	+	.	Name=18S_rRNA;product=18S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold954	barrnap:0.9	rRNA	8043	10559	0	+	.	Name=28S_rRNA;product=28S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold954	barrnap:0.9	rRNA	8049	8200	8.6e-34	+	.	Name=5_8S_rRNA;product=5.8S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold954	barrnap:0.9	rRNA	10559	11804	0	+	.	Name=28S_rRNA;product=28S ribosomal RNA (partial);note=aligned only 42 percent of the 28S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold954	barrnap:0.9	rRNA	15661	16986	5.3e-164	+	.	Name=18S_rRNA;product=18S ribosomal RNA (partial);note=aligned only 70 percent of the 18S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold955	barrnap:0.9	rRNA	2002	6058	0	-	.	Name=28S_rRNA;product=28S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold955	barrnap:0.9	rRNA	5901	6052	8.6e-34	-	.	Name=5_8S_rRNA;product=5.8S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold955	barrnap:0.9	rRNA	6468	8274	0	-	.	Name=18S_rRNA;product=18S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold958	barrnap:0.9	rRNA	2	94	2.1e-16	-	.	Name=5S_rRNA;product=5S ribosomal RNA (partial);note=aligned only 78 percent of the 5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold958	barrnap:0.9	rRNA	7064	7178	8.2e-22	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold958	barrnap:0.9	rRNA	9260	9374	8.2e-22	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold958	barrnap:0.9	rRNA	11453	11567	8.2e-22	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold958	barrnap:0.9	rRNA	13649	13763	8.2e-22	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold959	barrnap:0.9	rRNA	1816	1930	8.2e-22	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold959	barrnap:0.9	rRNA	4014	4128	5e-22	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold959	barrnap:0.9	rRNA	6204	6318	8.2e-22	-	.	Name=5S_rRNA;product=5S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold995	barrnap:0.9	rRNA	896	5093	0	-	.	Name=28S_rRNA;product=28S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold995	barrnap:0.9	rRNA	4936	5087	8.6e-34	-	.	Name=5_8S_rRNA;product=5.8S ribosomal RNA
+Pocillopora_tuahiniensis_scaffold995	barrnap:0.9	rRNA	5502	6353	1.5e-169	-	.	Name=18S_rRNA;product=18S ribosomal RNA (partial);note=aligned only 45 percent of the 18S ribosomal RNA

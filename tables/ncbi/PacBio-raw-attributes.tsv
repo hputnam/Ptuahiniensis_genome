@@ -1,0 +1,2 @@
+accession	message	sample_name	sample_title	bioproject_accession	organism	isolate	breed	host	isolation_source	collection_date	geo_loc_name	tissue	age	altitude	biomaterial_provider	collected_by	depth	dev_stage	env_broad_scale	host_tissue_sampled	identified_by	lat_lon	sex	specimen_voucher	temp	description
+SAMN62976892	Successfully loaded	Pocillopora_ tuahiniensis_genome_raw_reads		PRJNA1496434	Pocillopora tuahiniensis	Coral host	NA	NA		2020-10-30	French Polynesia: Moorea	Whole organism							coral reef [ENVO:00000150]							
