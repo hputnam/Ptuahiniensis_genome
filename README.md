@@ -137,24 +137,21 @@ Identify tRNAs in the assembled genome with [tRNAscan-SE](https://github.com/UCS
 
 Identify rRNAs in the assembled genome with [barrnap](https://github.com/tseemann/barrnap). This can be run while braker3 is also running. 
 
-### gtf to gff3 
+### [`31_gtf_to_gff3.sh`](https://github.com/hputnam/Ptuahiniensis_genome/blob/main/bash_scripts/31_gtf_to_gff3.sh)
 
+Convert GTFs to GFFs with [gffread](https://github.com/gpertea/gffread). 
 
-
-
-
-
-
-
-
-
-### [`33_eggnog.sh`](https://github.com/hputnam/Ptuahiniensis_genome/blob/main/bash_scripts/33_eggnog.sh)
+### [`32_eggnog.sh`](https://github.com/hputnam/Ptuahiniensis_genome/blob/main/bash_scripts/32_eggnog.sh)
 
 Use [eggnog](https://github.com/eggnogdb/eggnog-mapper) to perform functional annotation on the predicted proteins.
 
-### [`34_interproscan.sh`](https://github.com/hputnam/Ptuahiniensis_genome/blob/main/bash_scripts/34_interproscan.sh)
+### [`33_interproscan.sh`](https://github.com/hputnam/Ptuahiniensis_genome/blob/main/bash_scripts/33_interproscan.sh)
 
 Use [InterProScan](https://github.com/ebi-pf-team/interproscan) to perform functional annotation on the predicted proteins.
+
+### [`34_funannotate_annotate.sh`](https://github.com/hputnam/Ptuahiniensis_genome/blob/main/bash_scripts/34_funannotate_annotate.sh)
+
+Using [funannotate annotate](https://funannotate.readthedocs.io/en/latest/annotate.html), merge the eggnog and interproscan annotation results into one file. This will also add Uniprot/Swissprot annotations. 
 
 #### Note on NCBI genome upload
 
