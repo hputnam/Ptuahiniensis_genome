@@ -12,11 +12,14 @@ knitr::opts_chunk$set(echo = TRUE)
 
 library(tidyverse)
 library(forcats)
+library(ggtext)
+library(stringr)
 ```
 
 Load busco comparison data
 ```{r}
 busco <- read.csv("../tables/POC_BUSCO_genome.csv")
+busco$Species <- gsub("(P. grandis)", "P. grandis, P. capitata", busco$Species)
 ```
 
 Reshape data to long format 
@@ -43,7 +46,7 @@ busco_reordered <- busco_long %>%
          Species = factor(Species, 
                      levels = c("Pocillopora cf. effusa",
                                 "Pocillopora verrucosa (P. favosa)", 
-                                "Pocillopora damicornis (P. grandis)", 
+                                "Pocillopora damicornis (P. grandis, P. capitata)", 
                                 "Pocillopora acuta (Indonesia)", 
                                 "Pocillopora acuta (Hawai'i)", 
                                 "Pocillopora meandrina ", 
@@ -62,7 +65,7 @@ label_data <- busco_reordered %>%
     Species == "Pocillopora meandrina " ~ "Cs = 94.9%, Cd = 1.2%, F = 2.0%, M = 1.9%",
     Species == "Pocillopora acuta (Hawai'i)" ~ "Cs = 93.6%, Cd = 2.5%, F = 1.9%, M = 2.0%",
     Species == "Pocillopora acuta (Indonesia)" ~ "Cs = 89.0%, Cd = 0.4%, F = 6.9%, M = 3.7%",
-    Species == "Pocillopora damicornis (P. grandis)" ~ "Cs = 90.5%, Cd = 0.2%, F = 4.2%, M = 5.1%",
+    Species == "Pocillopora damicornis (P. grandis, P. capitata)" ~ "Cs = 90.5%, Cd = 0.2%, F = 4.2%, M = 5.1%",
     Species == "Pocillopora verrucosa (P. favosa)" ~ "Cs = 92.0%, Cd = 2.9%, F = 2.5%, M = 2.5%",
     Species == "Pocillopora cf. effusa" ~ "Cs = 92.0%, Cd = 2.8%, F = 2.4%, M = 2.8%",
     TRUE ~ ""
@@ -102,7 +105,6 @@ ggplot(busco_reordered, aes(x = Species, y = Percentage, fill = fct_rev(Category
   guides(fill = guide_legend(reverse = TRUE))
 
 # Save 
-ggsave("../output/assembly/final/busco_comparisons.pdf", plot = last_plot(), width = 15, height = 12)
-ggsave("../output/assembly/final/busco_comparisons.png", plot = last_plot(), width = 15, height = 12)
+ggsave("../output/assembly/final/busco_comparisons.pdf", plot = last_plot(), width = 17, height = 12, dpi = 600)
+ggsave("../output/assembly/final/busco_comparisons.png", plot = last_plot(), width = 17, height = 12, dpi = 600)
 ```
-
